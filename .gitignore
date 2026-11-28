@@ -1,4 +1,6 @@
 .venv/
 __pycache__/
 *.pyc
-.DS_Store*.o
+.DS_Store*
+nltk_data/
+.env

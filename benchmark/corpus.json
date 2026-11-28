@@ -1,0 +1,542 @@
+[
+  {
+    "id": "ACAD-01",
+    "domain": "Distributed Systems",
+    "source_type": "academic",
+    "title": "Distributed Consensus and Fault Tolerance",
+    "text": "The engineering department utilized substantial computational resources in order to facilitate the evaluation of the distributed system; subsequently, the methodology demonstrated significant performance improvements across all network nodes.",
+    "baseline_grade": 26.5,
+    "baseline_flesch": -45.17
+  },
+  {
+    "id": "ACAD-02",
+    "domain": "Artificial Intelligence",
+    "source_type": "academic",
+    "title": "Query Processing in Deep Learning Architectures",
+    "text": "Although the machine learning model requires numerous computational operations to process data, it provides intelligent features that assist users who encounter difficulties with complex queries.",
+    "baseline_grade": 20.6,
+    "baseline_flesch": -8.04
+  },
+  {
+    "id": "ACAD-03",
+    "domain": "Cybersecurity",
+    "source_type": "academic",
+    "title": "Vulnerability Analysis in Network Protocols",
+    "text": "The organization initiated an investigation into security deficiencies prior to deploying the application; furthermore, administrators formulated comprehensive regulations to terminate unauthorized network access.",
+    "baseline_grade": 29.3,
+    "baseline_flesch": -73.99
+  },
+  {
+    "id": "ACAD-04",
+    "domain": "Cloud Infrastructure",
+    "source_type": "academic",
+    "title": "Automated Telemetry Aggregation and Elastic Scaling",
+    "text": "The infrastructure makes use of numerous computational resources to aggregate telemetry, and it performs automated scaling procedures when system utilization exceeds the designated threshold.",
+    "baseline_grade": 21.8,
+    "baseline_flesch": -18.45
+  },
+  {
+    "id": "ACAD-05",
+    "domain": "Database Systems",
+    "source_type": "academic",
+    "title": "Adaptive Query Execution Optimization",
+    "text": "In the event that query execution decelerates, the database administrator is authorized to modify the index configuration in order to accelerate data retrieval operations for active clients.",
+    "baseline_grade": 22.0,
+    "baseline_flesch": -14.84
+  },
+  {
+    "id": "ACAD-06",
+    "domain": "Neuroscience",
+    "source_type": "academic",
+    "title": "Synaptic Plasticity and Neural Perception",
+    "text": "The researchers conducted an investigation to evaluate neural perception in primates; subsequently, the experimental observations corroborated the hypothesis concerning synaptic plasticity.",
+    "baseline_grade": 25.8,
+    "baseline_flesch": -52.17
+  },
+  {
+    "id": "ACAD-07",
+    "domain": "Environmental Science",
+    "source_type": "academic",
+    "title": "Industrial Energy Decarbonization Alternatives",
+    "text": "Climate change necessitates urgent alterations in industrial energy consumption, and international scientific committees recommend the implementation of sustainable technological alternatives.",
+    "baseline_grade": 27.6,
+    "baseline_flesch": -67.26
+  },
+  {
+    "id": "ACAD-08",
+    "domain": "Genetics & Evolutionary Biology",
+    "source_type": "academic",
+    "title": "Hereditary Trait Manifestation and Environmental Influences",
+    "text": "Although genetic variation represents a fundamental phenomenon in biological evolution, numerous environmental factors contribute to the manifestation of specific hereditary traits.",
+    "baseline_grade": 26.9,
+    "baseline_flesch": -60.22
+  },
+  {
+    "id": "ACAD-09",
+    "domain": "Particle Physics",
+    "source_type": "academic",
+    "title": "Subatomic Velocity Measurement Precision",
+    "text": "The laboratory apparatus possesses the capability to calculate particle velocity with precise accuracy; nevertheless, extraneous vibrations jeopardize the validity of delicate experimental measurements.",
+    "baseline_grade": 27.8,
+    "baseline_flesch": -62.95
+  },
+  {
+    "id": "ACAD-10",
+    "domain": "Cognitive Psychology",
+    "source_type": "academic",
+    "title": "Cognitive Fatigue and Information Retention",
+    "text": "While cognitive fatigue diminishes academic performance during prolonged examination periods, structured rest intervals facilitate information retention and enhance overall mental concentration.",
+    "baseline_grade": 25.2,
+    "baseline_flesch": -48.14
+  },
+  {
+    "id": "ACAD-11",
+    "domain": "Macroeconomics",
+    "source_type": "academic",
+    "title": "Asset Valuation and Risk Allocation in Volatile Markets",
+    "text": "Market analysts observed significant fluctuations in commodity valuations; subsequently, institutional investors modified their asset allocations in order to minimize financial exposure.",
+    "baseline_grade": 25.8,
+    "baseline_flesch": -52.17
+  },
+  {
+    "id": "ACAD-12",
+    "domain": "Quantum Mechanics",
+    "source_type": "academic",
+    "title": "Quantum Coherence in Superconducting Circuits",
+    "text": "Theoretical physicists formulated mathematical approximations to evaluate quantum entanglement in superconducting circuits; subsequently, experimental measurements demonstrated unprecedented coherence times during cryogenic testing.",
+    "baseline_grade": 32.7,
+    "baseline_flesch": -100.06
+  },
+  {
+    "id": "HEALTH-01",
+    "domain": "Cardiology",
+    "source_type": "healthcare",
+    "title": "Cardiovascular Complications and Hypertension Monitoring",
+    "text": "Physicians advise patients to monitor blood pressure on a regular basis in order to diminish the probability of cardiovascular complications; additionally, dietary modifications provide substantial health benefits.",
+    "baseline_grade": 24.7,
+    "baseline_flesch": -33.64
+  },
+  {
+    "id": "HEALTH-02",
+    "domain": "Pharmacology",
+    "source_type": "healthcare",
+    "title": "Adverse Reactions in Clinical Drug Testing",
+    "text": "The pharmaceutical company discontinued clinical testing due to the fact that the experimental medication produced deleterious side effects in a substantial number of participants.",
+    "baseline_grade": 20.8,
+    "baseline_flesch": -11.4
+  },
+  {
+    "id": "HEALTH-03",
+    "domain": "Public Health & Epidemiology",
+    "source_type": "healthcare",
+    "title": "Epidemic Surveillance and Disease Transmission",
+    "text": "Health authorities implemented preventive surveillance procedures to decelerate disease transmission, and medical professionals disseminated instructional guidelines to assist local communities.",
+    "baseline_grade": 25.3,
+    "baseline_flesch": -50.34
+  },
+  {
+    "id": "HEALTH-04",
+    "domain": "Musculoskeletal Rehabilitation",
+    "source_type": "healthcare",
+    "title": "Orthopedic Recovery and Prescribed Physical Therapy",
+    "text": "In order to recuperate from musculoskeletal injuries, individuals must adhere to prescribed rehabilitation procedures and take into consideration the recommendations of certified orthopedic specialists.",
+    "baseline_grade": 24.3,
+    "baseline_flesch": -36.07
+  },
+  {
+    "id": "HEALTH-05",
+    "domain": "Clinical Diagnostics",
+    "source_type": "healthcare",
+    "title": "Diagnostic Imaging and Pathological Corroboration",
+    "text": "Even though diagnostic imaging provides accurate verification of internal abnormalities, physicians require supplementary pathological evaluations prior to formulating a definitive therapeutic strategy.",
+    "baseline_grade": 30.0,
+    "baseline_flesch": -80.83
+  },
+  {
+    "id": "HEALTH-06",
+    "domain": "Oncology & Immunotherapy",
+    "source_type": "healthcare",
+    "title": "Monoclonal Antibodies and Metastatic Suppression",
+    "text": "Oncologists administered monoclonal antibody therapies to stimulate immune responses against malignant tumors; subsequently, longitudinal patient assessments revealed substantial reductions in metastatic progression.",
+    "baseline_grade": 26.8,
+    "baseline_flesch": -57.76
+  },
+  {
+    "id": "HEALTH-07",
+    "domain": "Vaccine Trials",
+    "source_type": "healthcare",
+    "title": "Immunogenic Efficacy and Commercial Regulatory Scrutiny",
+    "text": "Prior to granting emergency commercial authorization for the biological vaccine, regulatory agencies scrutinized extensive clinical trial documentation in order to ascertain immunogenic efficacy.",
+    "baseline_grade": 26.2,
+    "baseline_flesch": -51.92
+  },
+  {
+    "id": "HEALTH-08",
+    "domain": "Neurology & Geriatrics",
+    "source_type": "healthcare",
+    "title": "Neuroimaging Markers in Cognitive Impairment",
+    "text": "Neurologists conducted neuroimaging examinations to detect early indicators of neurodegenerative deterioration, and clinicians formulated therapeutic regimens to alleviate cognitive impairment in senior patients.",
+    "baseline_grade": 28.3,
+    "baseline_flesch": -66.63
+  },
+  {
+    "id": "HEALTH-09",
+    "domain": "Post-Operative Guidelines",
+    "source_type": "healthcare",
+    "title": "Patient Discharge and Strenuous Exertion Restrictions",
+    "text": "Surgical personnel must furnish comprehensive post-operative instructions prior to patient discharge; furthermore, patients must refrain from strenuous physical exertion to avoid postoperative complications.",
+    "baseline_grade": 23.1,
+    "baseline_flesch": -29.85
+  },
+  {
+    "id": "HEALTH-10",
+    "domain": "Endocrinology",
+    "source_type": "healthcare",
+    "title": "Insulin Resistance and Glycemic Equilibrium",
+    "text": "Although insulin resistance represents a predominant pathophysiological factor in type 2 diabetes mellitus, systematic dietary modifications and pharmacotherapy facilitate glycemic equilibrium.",
+    "baseline_grade": 29.7,
+    "baseline_flesch": -80.37
+  },
+  {
+    "id": "HEALTH-11",
+    "domain": "Pediatrics & Child Wellness",
+    "source_type": "healthcare",
+    "title": "Infant Developmental Screening and Nutritional Deficiencies",
+    "text": "Pediatric specialists recommend periodic developmental screenings for infants, and healthcare providers educate parents concerning nutritional requirements to prevent developmental deficiencies.",
+    "baseline_grade": 25.8,
+    "baseline_flesch": -54.57
+  },
+  {
+    "id": "HEALTH-12",
+    "domain": "Hospital Administration",
+    "source_type": "healthcare",
+    "title": "Emergency Department Triage and Hospital Overcrowding",
+    "text": "Emergency department personnel established rigorous triage protocols to prioritize acute trauma patients, which prevents catastrophic delays during periods of extreme hospital overcrowding.",
+    "baseline_grade": 23.0,
+    "baseline_flesch": -30.84
+  },
+  {
+    "id": "WIKI-01",
+    "domain": "Artificial Intelligence History",
+    "source_type": "wikipedia",
+    "title": "Evolution of Autonomous Systems in Modern Computing",
+    "text": "Artificial intelligence technologies have experienced accelerated development in recent decades [1], which enables autonomous systems to execute complex analytical tasks with minimal human intervention [2].",
+    "baseline_grade": 25.7,
+    "baseline_flesch": -48.24
+  },
+  {
+    "id": "WIKI-02",
+    "domain": "Renewable Energy & Photovoltaics",
+    "source_type": "wikipedia",
+    "title": "Solar Grid Integration and Battery Storage",
+    "text": "Renewable energy systems harness solar and wind resources to generate electricity [3]; subsequently, modern electrical grids incorporate grid-scale batteries to mitigate power fluctuations [4].",
+    "baseline_grade": 23.6,
+    "baseline_flesch": -34.69
+  },
+  {
+    "id": "WIKI-03",
+    "domain": "History of Printing & Literacy",
+    "source_type": "wikipedia",
+    "title": "Movable Type and Fifteenth-Century Scholarly Discourse",
+    "text": "The invention of movable mechanical type facilitated the rapid dissemination of literature across fifteenth-century Europe [5], which fundamentally transformed educational institutions and accelerated scholarly discourse.",
+    "baseline_grade": 27.7,
+    "baseline_flesch": -60.75
+  },
+  {
+    "id": "WIKI-04",
+    "domain": "Marine Biology & Coral Ecosystems",
+    "source_type": "wikipedia",
+    "title": "Thermal Stress in the Great Barrier Reef",
+    "text": "The Great Barrier Reef represents the largest biogenic coral formation on Earth [6]; nevertheless, rising sea temperatures jeopardize marine biodiversity across extensive coral ecosystems [a].",
+    "baseline_grade": 20.6,
+    "baseline_flesch": -11.46
+  },
+  {
+    "id": "WIKI-05",
+    "domain": "Astrophysics & Space Observatories",
+    "source_type": "wikipedia",
+    "title": "Infrared Observation of Primordial Galaxies",
+    "text": "The James Webb Space Telescope utilizes infrared detectors to observe primordial galaxies [7], and astrophysicists analyze deep-space spectra in order to investigate the initial formation of cosmic matter.",
+    "baseline_grade": 20.3,
+    "baseline_flesch": -2.3
+  },
+  {
+    "id": "WIKI-06",
+    "domain": "Renaissance Intellectual History",
+    "source_type": "wikipedia",
+    "title": "Humanist Philosophy and Secular Inquiry",
+    "text": "Renaissance intellectuals emphasized classical philosophy and secular scholarship throughout fourteenth-century Florence [8], which stimulated philosophical inquiry and transformed European cultural paradigms.",
+    "baseline_grade": 28.2,
+    "baseline_flesch": -71.49
+  },
+  {
+    "id": "WIKI-07",
+    "domain": "Quantum Computing Architectures",
+    "source_type": "wikipedia",
+    "title": "Quantum Bits and Parallel Computation",
+    "text": "Quantum computing architectures utilize quantum bits to perform parallel computational calculations [9]; consequently, quantum processors demonstrate exponential speedups over traditional silicon hardware.",
+    "baseline_grade": 25.2,
+    "baseline_flesch": -48.14
+  },
+  {
+    "id": "WIKI-08",
+    "domain": "Economic History",
+    "source_type": "wikipedia",
+    "title": "Industrialization and Modern Transportation Networks",
+    "text": "The industrial revolution precipitated substantial societal transformations throughout nineteenth-century Europe [10], which accelerated urban migration and stimulated the construction of modern transportation networks.",
+    "baseline_grade": 27.3,
+    "baseline_flesch": -61.6
+  },
+  {
+    "id": "WIKI-09",
+    "domain": "Information Security & Cryptography",
+    "source_type": "wikipedia",
+    "title": "Asymmetric Cryptography and Public-Key Infrastructure",
+    "text": "Public-key cryptography utilizes asymmetric mathematical algorithms to secure electronic communications [11], and modern web browsers implement cryptographic certificates to safeguard financial transactions.",
+    "baseline_grade": 26.9,
+    "baseline_flesch": -60.22
+  },
+  {
+    "id": "WIKI-10",
+    "domain": "International Relations & Trade",
+    "source_type": "wikipedia",
+    "title": "Globalization and Interconnected Supply Networks",
+    "text": "Although economic globalization has expanded international trade and fostered technological collaboration [12], it has introduced supply chain vulnerabilities across interconnected global markets.",
+    "baseline_grade": 25.8,
+    "baseline_flesch": -52.17
+  },
+  {
+    "id": "WIKI-11",
+    "domain": "Genomics & Molecular Medicine",
+    "source_type": "wikipedia",
+    "title": "Human Genome Project and Nucleotide Sequencing",
+    "text": "The Human Genome Project accomplished the comprehensive sequencing of human nucleotide base pairs [13]; subsequently, biomedical researchers utilized genetic maps to investigate hereditary health traits.",
+    "baseline_grade": 22.3,
+    "baseline_flesch": -21.97
+  },
+  {
+    "id": "WIKI-12",
+    "domain": "Transportation Engineering",
+    "source_type": "wikipedia",
+    "title": "Computer Vision in Autonomous Road Vehicles",
+    "text": "Autonomous vehicles integrate lidar sensors and computer vision algorithms to navigate complex urban roadways [14], which eliminates human driver error and reduces traffic collision fatalities.",
+    "baseline_grade": 22.3,
+    "baseline_flesch": -21.97
+  },
+  {
+    "id": "NEWS-01",
+    "domain": "Central Banking & Macroeconomics",
+    "source_type": "news",
+    "title": "Federal Interest Rate Hikes and Residential Mortgages",
+    "text": "Central banking authorities announced an increase in benchmark interest rates in order to moderate persistent inflationary pressures; subsequently, commercial lending institutions raised mortgage borrowing costs for residential buyers.",
+    "baseline_grade": 21.9,
+    "baseline_flesch": -11.93
+  },
+  {
+    "id": "NEWS-02",
+    "domain": "Global Logistics & Shipping",
+    "source_type": "news",
+    "title": "Maritime Congestion and Holiday Inventory Strategies",
+    "text": "Port congestion and maritime transport delays precipitated significant logistical disruptions across international supply chains, and retail enterprises accumulated excess inventory to avert holiday product shortages.",
+    "baseline_grade": 25.8,
+    "baseline_flesch": -45.27
+  },
+  {
+    "id": "NEWS-03",
+    "domain": "Antitrust & Tech Regulation",
+    "source_type": "news",
+    "title": "App Marketplace Inquiries and Monopolistic Enforcement",
+    "text": "Antitrust enforcement regulators initiated an official investigation concerning monopolistic practices in mobile application marketplaces, and corporate executives prepared extensive evidentiary submissions to defend commercial policies.",
+    "baseline_grade": 30.5,
+    "baseline_flesch": -79.11
+  },
+  {
+    "id": "NEWS-04",
+    "domain": "Venture Capital & Clean Technology",
+    "source_type": "news",
+    "title": "Sovereign Decarbonization and Green Hydrogen Funding",
+    "text": "Venture capital syndicates allocated substantial financial capital toward green hydrogen startups; furthermore, sovereign wealth funds accelerated investments in clean energy infrastructure to support decarbonization objectives.",
+    "baseline_grade": 23.9,
+    "baseline_flesch": -31.73
+  },
+  {
+    "id": "NEWS-05",
+    "domain": "Semiconductor Geopolitics",
+    "source_type": "news",
+    "title": "Microchip Export Controls and Multinational Authorizations",
+    "text": "Government commerce officials promulgated stringent export controls regarding advanced semiconductor manufacturing equipment, which obligates multinational manufacturers to seek formal regulatory authorization.",
+    "baseline_grade": 28.6,
+    "baseline_flesch": -72.31
+  },
+  {
+    "id": "NEWS-06",
+    "domain": "Corporate Litigation",
+    "source_type": "news",
+    "title": "Appellate Patent Rulings and Commercial Settlements",
+    "text": "The federal appeals court delivered a decisive verdict concerning intellectual property infringement; subsequently, the infringing corporation reached a settlement to compensate the patent holder for commercial damages.",
+    "baseline_grade": 22.5,
+    "baseline_flesch": -17.97
+  },
+  {
+    "id": "NEWS-07",
+    "domain": "International Climate Accords",
+    "source_type": "news",
+    "title": "Multilateral Emission Caps and Developing Nation Aid",
+    "text": "Delegates from international member states finalized a multilateral climate agreement to curtail greenhouse gas emissions, and participating governments pledged billions of dollars to assist developing economies.",
+    "baseline_grade": 22.2,
+    "baseline_flesch": -18.04
+  },
+  {
+    "id": "NEWS-08",
+    "domain": "Telecommunications & 5G Rollout",
+    "source_type": "news",
+    "title": "Private Cellular Networks in Industrial Automation",
+    "text": "Telecommunications operators expanded next-generation 5G cellular infrastructure across major metropolitan centers, and industrial manufacturers deployed private wireless networks to automate factory operations.",
+    "baseline_grade": 28.4,
+    "baseline_flesch": -69.29
+  },
+  {
+    "id": "NEWS-09",
+    "domain": "Biotechnology Capital Markets",
+    "source_type": "news",
+    "title": "Clinical Trial Milestones and Biotechnology IPOs",
+    "text": "Biotechnology enterprises experienced substantial increases in public equity valuations following positive clinical results; subsequently, investment underwriters scheduled several high-profile initial public offerings.",
+    "baseline_grade": 28.9,
+    "baseline_flesch": -73.14
+  },
+  {
+    "id": "NEWS-10",
+    "domain": "Commercial Real Estate",
+    "source_type": "news",
+    "title": "Remote Work Occupancy and Urban Real Estate Valuation",
+    "text": "Although remote employment arrangements decelerated commercial real estate occupancy rates in downtown metropolitan areas, suburban residential housing values demonstrated resilient price appreciation.",
+    "baseline_grade": 25.7,
+    "baseline_flesch": -50.07
+  },
+  {
+    "id": "NEWS-11",
+    "domain": "Aviation & Green Fuels",
+    "source_type": "news",
+    "title": "Sustainable Aviation Fuel Blends and Hydrogen Engines",
+    "text": "Commercial airline carriers commenced commercial flights utilizing sustainable aviation fuel blends in order to diminish lifecycle carbon emissions, and aerospace manufacturers initiated testing of hydrogen combustion engines.",
+    "baseline_grade": 25.1,
+    "baseline_flesch": -36.77
+  },
+  {
+    "id": "NEWS-12",
+    "domain": "Digital E-Commerce",
+    "source_type": "news",
+    "title": "Consumer Online Purchasing Shifts and Fulfillment Expansion",
+    "text": "Consumer spending patterns shifted decisively toward digital e-commerce channels during the third financial quarter, and logistics providers expanded regional distribution warehouses to ensure rapid package delivery.",
+    "baseline_grade": 22.7,
+    "baseline_flesch": -21.29
+  },
+  {
+    "id": "LEGAL-01",
+    "domain": "Contract Law",
+    "source_type": "legal",
+    "title": "Contractual Remuneration and Consensus Stipulations",
+    "text": "The contractual stipulation requires both parties to reach an agreement concerning financial remuneration; in the absence of mutual consensus, the agreement shall be rendered null and void forthwith.",
+    "baseline_grade": 18.9,
+    "baseline_flesch": 9.22
+  },
+  {
+    "id": "LEGAL-02",
+    "domain": "Consumer Protection",
+    "source_type": "legal",
+    "title": "Vendor Disclosure Mandates and Defective Merchandise Rights",
+    "text": "Vendors must furnish accurate notification regarding product limitations prior to finalizing sales transactions, and consumers possess the entitlement to solicit reimbursements for defective merchandise.",
+    "baseline_grade": 22.8,
+    "baseline_flesch": -25.5
+  },
+  {
+    "id": "LEGAL-03",
+    "domain": "Corporate Governance",
+    "source_type": "legal",
+    "title": "Administrative Division Consolidation and Expenditure Cuts",
+    "text": "The board of directors reached a decision to consolidate regional administrative divisions; consequently, management will allocate extra resources to eliminate redundant operational expenditures.",
+    "baseline_grade": 24.2,
+    "baseline_flesch": -37.21
+  },
+  {
+    "id": "LEGAL-04",
+    "domain": "Intellectual Property Statutes",
+    "source_type": "legal",
+    "title": "Patented Inventions and Proprietary Manufacturing Rights",
+    "text": "In accordance with federal intellectual property statutes, registered proprietors maintain exclusive authorization to manufacture and distribute patented inventions throughout the nation.",
+    "baseline_grade": 23.5,
+    "baseline_flesch": -36.05
+  },
+  {
+    "id": "LEGAL-05",
+    "domain": "Environmental Zoning",
+    "source_type": "legal",
+    "title": "Riparian Commercial Zoning and Water Contamination Safeguards",
+    "text": "Municipal authorities established stringent regulations to govern commercial construction in close proximity to rivers, which prevents hazardous environmental contamination in residential zones.",
+    "baseline_grade": 23.6,
+    "baseline_flesch": -34.69
+  },
+  {
+    "id": "LEGAL-06",
+    "domain": "Data Privacy & GDPR",
+    "source_type": "legal",
+    "title": "Consumer Consent Directives and Data Deletion Entitlements",
+    "text": "Under current statutory privacy regulations, commercial entities must obtain explicit consumer authorization prior to processing personal information, and data controllers must furnish mechanisms for individuals to delete stored records.",
+    "baseline_grade": 25.4,
+    "baseline_flesch": -35.56
+  },
+  {
+    "id": "LEGAL-07",
+    "domain": "Director Fiduciary Duties",
+    "source_type": "legal",
+    "title": "Fiduciary Duty of Loyalty and Conflicting Commercial Interests",
+    "text": "Corporate officers must execute their fiduciary obligations with reasonable diligence and loyalty, and directors shall refrain from engaging in conflicting commercial transactions without disclosure.",
+    "baseline_grade": 22.3,
+    "baseline_flesch": -21.97
+  },
+  {
+    "id": "LEGAL-08",
+    "domain": "Anti-Money Laundering",
+    "source_type": "legal",
+    "title": "Customer Due Diligence and Suspicious Activity Filings",
+    "text": "Financial institutions must implement robust customer due diligence procedures in order to ascertain the legitimacy of transactional activity; furthermore, compliance departments must report suspicious financial transactions to federal authorities.",
+    "baseline_grade": 25.8,
+    "baseline_flesch": -38.48
+  },
+  {
+    "id": "LEGAL-09",
+    "domain": "Civil Service Ethics",
+    "source_type": "legal",
+    "title": "Contractor Gift Restrictions and Public Procurement Integrity",
+    "text": "Civil service regulations prohibit public officials from accepting substantial personal gifts from commercial contractors, which guarantees impartial administration and prevents corrupt procurement practices.",
+    "baseline_grade": 22.6,
+    "baseline_flesch": -26.17
+  },
+  {
+    "id": "LEGAL-10",
+    "domain": "Labor Law & Collective Bargaining",
+    "source_type": "legal",
+    "title": "Union Contract Ratification and Cost-of-Living Escalations",
+    "text": "Labor representatives concluded protracted collective bargaining negotiations with industrial employers; subsequently, union members ratified a multi-year employment agreement providing cost-of-living salary adjustments.",
+    "baseline_grade": 27.3,
+    "baseline_flesch": -61.6
+  },
+  {
+    "id": "LEGAL-11",
+    "domain": "Telecommunications Regulation",
+    "source_type": "legal",
+    "title": "Electromagnetic Spectrum Auctions and Coverage Milestones",
+    "text": "Telecommunications regulatory commissions conduct competitive auctions to allocate electromagnetic frequency licenses, and telecommunications licensees must satisfy coverage benchmarks prior to license renewal.",
+    "baseline_grade": 28.9,
+    "baseline_flesch": -73.14
+  },
+  {
+    "id": "LEGAL-12",
+    "domain": "Securities Enforcement",
+    "source_type": "legal",
+    "title": "Insider Trading Prohibitions and Pre-Merger Surveillance",
+    "text": "Federal securities laws impose criminal sanctions upon corporate insiders who disseminate confidential nonpublic information, and regulatory investigators scrutinize anomalous trading activity prior to corporate merger announcements.",
+    "baseline_grade": 28.1,
+    "baseline_flesch": -60.34
+  }
+]

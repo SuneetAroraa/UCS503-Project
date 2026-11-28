@@ -1,0 +1,61 @@
+id,source_type,domain,title,mode,status,passed,baseline_grade,simplified_grade,grade_reduction,baseline_flesch,simplified_flesch,flesch_gain,meaning_preserved,fallback_used
+ACAD-01,academic,Distributed Systems,Distributed Consensus and Fault Tolerance,rules,PASS,True,26.52,9.78,16.74,-45.17,49.0,94.17,True,False
+ACAD-02,academic,Artificial Intelligence,Query Processing in Deep Learning Architectures,rules,PASS,True,20.59,11.47,9.12,-8.04,35.1,43.14,True,False
+ACAD-03,academic,Cybersecurity,Vulnerability Analysis in Network Protocols,rules,PASS,True,29.29,14.45,14.85,-73.99,11.09,85.08,True,False
+ACAD-04,academic,Cloud Infrastructure,Automated Telemetry Aggregation and Elastic Scaling,rules,PASS,True,21.8,10.23,11.56,-18.45,43.08,61.53,True,False
+ACAD-05,academic,Database Systems,Adaptive Query Execution Optimization,rules,PASS,True,22.04,13.91,8.13,-14.84,34.53,49.37,True,False
+ACAD-06,academic,Neuroscience,Synaptic Plasticity and Neural Perception,rules,PASS,True,25.75,13.23,12.52,-52.17,18.92,71.09,True,False
+ACAD-07,academic,Environmental Science,Industrial Energy Decarbonization Alternatives,rules,PASS,True,27.61,17.22,10.39,-67.26,-10.59,56.68,True,False
+ACAD-08,academic,Genetics & Evolutionary Biology,Hereditary Trait Manifestation and Environmental Influences,rules,PASS,True,26.88,16.05,10.82,-60.22,-0.45,59.77,True,False
+ACAD-09,academic,Particle Physics,Subatomic Velocity Measurement Precision,rules,PASS,True,27.75,17.11,10.64,-62.95,-7.14,55.81,True,False
+ACAD-10,academic,Cognitive Psychology,Cognitive Fatigue and Information Retention,rules,PASS,True,25.19,18.85,6.34,-48.14,-21.37,26.77,True,False
+ACAD-11,academic,Macroeconomics,Asset Valuation and Risk Allocation in Volatile Markets,rules,PASS,True,25.75,16.06,9.69,-52.17,-3.18,48.99,True,False
+ACAD-12,academic,Quantum Mechanics,Quantum Coherence in Superconducting Circuits,rules,PASS,True,32.68,20.88,11.8,-100.06,-35.06,65.0,True,False
+HEALTH-01,healthcare,Cardiology,Cardiovascular Complications and Hypertension Monitoring,rules,PASS,True,24.66,12.84,11.82,-33.64,22.62,56.26,True,False
+HEALTH-02,healthcare,Pharmacology,Adverse Reactions in Clinical Drug Testing,rules,PASS,True,20.81,14.2,6.61,-11.4,10.18,21.58,True,False
+HEALTH-03,healthcare,Public Health & Epidemiology,Epidemic Surveillance and Disease Transmission,rules,PASS,True,25.25,12.11,13.15,-50.34,26.98,77.32,True,False
+HEALTH-04,healthcare,Musculoskeletal Rehabilitation,Orthopedic Recovery and Prescribed Physical Therapy,rules,PASS,True,24.25,16.99,7.26,-36.07,8.88,44.95,True,False
+HEALTH-05,healthcare,Clinical Diagnostics,Diagnostic Imaging and Pathological Corroboration,rules,PASS,True,30.0,20.76,9.24,-80.83,-35.96,44.87,True,False
+HEALTH-06,healthcare,Oncology & Immunotherapy,Monoclonal Antibodies and Metastatic Suppression,rules,PASS,True,26.78,18.2,8.58,-57.76,-15.83,41.93,True,False
+HEALTH-07,healthcare,Vaccine Trials,Immunogenic Efficacy and Commercial Regulatory Scrutiny,rules,PASS,True,26.21,21.82,4.4,-51.92,-23.97,27.95,True,False
+HEALTH-08,healthcare,Neurology & Geriatrics,Neuroimaging Markers in Cognitive Impairment,rules,PASS,True,28.27,21.22,7.05,-66.63,-36.57,30.06,True,False
+HEALTH-09,healthcare,Post-Operative Guidelines,Patient Discharge and Strenuous Exertion Restrictions,rules,PASS,True,23.14,17.13,6.01,-29.85,-8.14,21.71,True,False
+HEALTH-10,healthcare,Endocrinology,Insulin Resistance and Glycemic Equilibrium,rules,PASS,True,29.69,18.74,10.95,-80.37,-19.68,60.69,True,False
+HEALTH-11,healthcare,Pediatrics & Child Wellness,Infant Developmental Screening and Nutritional Deficiencies,rules,PASS,True,25.84,18.4,7.44,-54.57,-19.04,35.53,True,False
+HEALTH-12,healthcare,Hospital Administration,Emergency Department Triage and Hospital Overcrowding,rules,PASS,True,23.03,15.57,7.45,-30.84,3.89,34.73,True,False
+WIKI-01,wikipedia,Artificial Intelligence History,Evolution of Autonomous Systems in Modern Computing,rules,PASS,True,25.7,18.1,7.6,-48.24,-13.32,34.92,True,False
+WIKI-02,wikipedia,Renewable Energy & Photovoltaics,Solar Grid Integration and Battery Storage,rules,PASS,True,23.56,16.05,7.51,-34.69,-0.45,34.24,True,False
+WIKI-03,wikipedia,History of Printing & Literacy,Movable Type and Fifteenth-Century Scholarly Discourse,rules,PASS,True,27.7,15.25,12.45,-60.75,8.03,68.78,True,False
+WIKI-04,wikipedia,Marine Biology & Coral Ecosystems,Thermal Stress in the Great Barrier Reef,rules,PASS,True,20.57,12.2,8.37,-11.46,28.98,40.44,True,False
+WIKI-05,wikipedia,Astrophysics & Space Observatories,Infrared Observation of Primordial Galaxies,rules,PASS,True,20.29,13.36,6.93,-2.3,21.56,23.87,True,False
+WIKI-06,wikipedia,Renaissance Intellectual History,Humanist Philosophy and Secular Inquiry,rules,PASS,True,28.2,21.94,6.26,-71.49,-44.42,27.07,True,False
+WIKI-07,wikipedia,Quantum Computing Architectures,Quantum Bits and Parallel Computation,rules,PASS,True,25.19,16.04,9.15,-48.14,-1.22,46.91,True,False
+WIKI-08,wikipedia,Economic History,Industrialization and Modern Transportation Networks,rules,PASS,True,27.32,17.63,9.69,-61.6,-10.82,50.78,True,False
+WIKI-09,wikipedia,Information Security & Cryptography,Asymmetric Cryptography and Public-Key Infrastructure,rules,PASS,True,26.88,19.97,6.9,-60.22,-29.42,30.8,True,False
+WIKI-10,wikipedia,International Relations & Trade,Globalization and Interconnected Supply Networks,rules,PASS,True,25.75,20.53,5.22,-52.17,-33.45,18.71,True,False
+WIKI-11,wikipedia,Genomics & Molecular Medicine,Human Genome Project and Nucleotide Sequencing,rules,PASS,True,22.29,12.2,10.09,-21.97,28.98,50.95,True,False
+WIKI-12,wikipedia,Transportation Engineering,Computer Vision in Autonomous Road Vehicles,rules,PASS,True,22.29,14.66,7.63,-21.97,11.36,33.33,True,False
+NEWS-01,news,Central Banking & Macroeconomics,Federal Interest Rate Hikes and Residential Mortgages,rules,PASS,True,21.88,15.8,6.08,-11.93,4.92,16.85,True,False
+NEWS-02,news,Global Logistics & Shipping,Maritime Congestion and Holiday Inventory Strategies,rules,PASS,True,25.78,19.49,6.29,-45.27,-22.43,22.84,True,False
+NEWS-03,news,Antitrust & Tech Regulation,App Marketplace Inquiries and Monopolistic Enforcement,rules,PASS,True,30.5,22.8,7.71,-79.11,-46.12,32.99,True,False
+NEWS-04,news,Venture Capital & Clean Technology,Sovereign Decarbonization and Green Hydrogen Funding,rules,PASS,True,23.9,13.53,10.36,-31.73,21.19,52.92,True,False
+NEWS-05,news,Semiconductor Geopolitics,Microchip Export Controls and Multinational Authorizations,rules,PASS,True,28.56,20.53,8.03,-72.31,-33.45,38.86,True,False
+NEWS-06,news,Corporate Litigation,Appellate Patent Rulings and Commercial Settlements,rules,PASS,True,22.47,15.02,7.45,-17.97,11.4,29.37,True,False
+NEWS-07,news,International Climate Accords,Multilateral Emission Caps and Developing Nation Aid,rules,PASS,True,22.23,15.35,6.89,-18.04,8.17,26.21,True,False
+NEWS-08,news,Telecommunications & 5G Rollout,Private Cellular Networks in Industrial Automation,rules,PASS,True,28.39,21.95,6.44,-69.29,-42.75,26.55,True,False
+NEWS-09,news,Biotechnology Capital Markets,Clinical Trial Milestones and Biotechnology IPOs,rules,PASS,True,28.93,22.49,6.44,-73.14,-46.59,26.55,True,False
+NEWS-10,news,Commercial Real Estate,Remote Work Occupancy and Urban Real Estate Valuation,rules,PASS,True,25.71,17.63,8.08,-50.07,-10.82,39.25,True,False
+NEWS-11,news,Aviation & Green Fuels,Sustainable Aviation Fuel Blends and Hydrogen Engines,rules,PASS,True,25.1,18.08,7.02,-36.77,-12.28,24.49,True,False
+NEWS-12,news,Digital E-Commerce,Consumer Online Purchasing Shifts and Fulfillment Expansion,rules,PASS,True,22.69,17.16,5.52,-21.29,-4.84,16.45,True,False
+LEGAL-01,legal,Contract Law,Contractual Remuneration and Consensus Stipulations,rules,PASS,True,18.93,8.55,10.38,9.22,53.39,44.17,True,False
+LEGAL-02,legal,Consumer Protection,Vendor Disclosure Mandates and Defective Merchandise Rights,rules,PASS,True,22.78,12.69,10.09,-25.5,25.46,50.95,True,False
+LEGAL-03,legal,Corporate Governance,Administrative Division Consolidation and Expenditure Cuts,rules,PASS,True,24.16,13.79,10.37,-37.21,14.89,52.1,True,False
+LEGAL-04,legal,Intellectual Property Statutes,Patented Inventions and Proprietary Manufacturing Rights,rules,PASS,True,23.5,18.76,4.74,-36.05,-3.81,32.24,True,False
+LEGAL-05,legal,Environmental Zoning,Riparian Commercial Zoning and Water Contamination Safeguards,rules,PASS,True,23.56,14.86,8.7,-34.69,6.34,41.02,True,False
+LEGAL-06,legal,Data Privacy & GDPR,Consumer Consent Directives and Data Deletion Entitlements,rules,PASS,True,25.42,16.0,9.42,-35.56,5.3,40.86,True,False
+LEGAL-07,legal,Director Fiduciary Duties,Fiduciary Duty of Loyalty and Conflicting Commercial Interests,rules,PASS,True,22.29,16.13,6.15,-21.97,0.78,22.75,True,False
+LEGAL-08,legal,Anti-Money Laundering,Customer Due Diligence and Suspicious Activity Filings,rules,PASS,True,25.83,16.42,9.41,-38.48,2.28,40.75,True,False
+LEGAL-09,legal,Civil Service Ethics,Contractor Gift Restrictions and Public Procurement Integrity,rules,PASS,True,22.62,13.52,9.1,-26.17,18.61,44.78,True,False
+LEGAL-10,legal,Labor Law & Collective Bargaining,Union Contract Ratification and Cost-of-Living Escalations,rules,PASS,True,27.32,19.27,8.04,-61.6,-23.52,38.08,True,False
+LEGAL-11,legal,Telecommunications Regulation,Electromagnetic Spectrum Auctions and Coverage Milestones,rules,PASS,True,28.93,25.03,3.9,-73.14,-65.68,7.46,True,False
+LEGAL-12,legal,Securities Enforcement,Insider Trading Prohibitions and Pre-Merger Surveillance,rules,PASS,True,28.13,21.85,6.28,-60.34,-39.35,20.99,True,False

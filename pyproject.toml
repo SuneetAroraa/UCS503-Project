@@ -1,4 +1,4 @@
-﻿
+
 [build-system]
 requires = ["hatchling","hatch-vcs"]
 build-backend = "hatchling.build"
@@ -27,7 +27,11 @@ classifiers = [
     "Operating System :: POSIX",
     "Programming Language :: Unix Shell",
 ]
-dependencies = ["click"]
+dependencies = [
+    "click",
+    "google-genai>=0.1.1",
+    "python-dotenv>=1.0.0",
+]
 
 [project.urls]
 Homepage = "https://github.com/tiet-ucs503/ucs503p-202627odd-template"

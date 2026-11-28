@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Readable Simplifier</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="logo-icon">R</div>
+        <div class="brand-text">
+          <h1>Readable</h1>
+          <span class="subtitle">Prose Simplifier</span>
+        </div>
+      </div>
+      <div id="api-status-badge" class="badge badge-checking" title="FastAPI Backend Status">
+        <span class="status-dot"></span>
+        <span id="api-status-text">Checking...</span>
+      </div>
+    </header>
+
+    <!-- Tab Bar Navigation -->
+    <nav class="tab-bar">
+      <button id="tab-btn-page" class="tab-btn active" data-tab="tab-page">
+        Page Simplifier
+      </button>
+      <button id="tab-btn-appearance" class="tab-btn" data-tab="tab-appearance">
+        Appearance
+      </button>
+      <div class="tab-split-group" role="group" aria-label="Paste and Speech">
+        <button id="tab-btn-scratchpad" class="tab-btn tab-btn-split" data-tab="tab-scratchpad">
+          Paste
+        </button>
+        <button id="tab-btn-tts" class="tab-btn tab-btn-split" data-tab="tab-tts">
+          Speech
+        </button>
+      </div>
+    </nav>
+
+    <!-- Tab 1: Page Simplifier -->
+    <div id="tab-page" class="tab-content active">
+      <!-- Compact Engine Mode 3-Button Selector (synced with hidden #mode-select) -->
+      <div id="engine-mode-panel" class="mode-profile-panel">
+        <div class="mode-profile-title">Engine Mode</div>
+        <select id="mode-select" class="form-select hidden" aria-hidden="true" tabindex="-1">
+          <option value="llm" selected>Full AI Simplification (LLM)</option>
+          <option value="hybrid">Hybrid (AI + Rule Fallback)</option>
+          <option value="rules">Offline Rules (Phase 1 Engine)</option>
+        </select>
+        <div class="mode-cards-grid" role="group" aria-label="Engine Mode">
+          <button type="button" id="mode-card-llm" class="mode-card active" data-mode="llm" aria-pressed="true">
+            <span class="mode-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/>
+              </svg>
+            </span>
+            <span class="mode-card-label">Full AI</span>
+          </button>
+          <button type="button" id="mode-card-hybrid" class="mode-card" data-mode="hybrid" aria-pressed="false">
+            <span class="mode-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 3h5v5"/>
+                <path d="M4 20L21 3"/>
+                <path d="M21 16v5h-5"/>
+                <path d="M15 15l6 6"/>
+                <path d="M4 4l5 5"/>
+              </svg>
+            </span>
+            <span class="mode-card-label">Hybrid</span>
+          </button>
+          <button type="button" id="mode-card-rules" class="mode-card" data-mode="rules" aria-pressed="false">
+            <span class="mode-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"/>
+                <line x1="4" y1="10" x2="4" y2="3"/>
+                <line x1="12" y1="21" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12" y2="3"/>
+                <line x1="20" y1="21" x2="20" y2="16"/>
+                <line x1="20" y1="12" x2="20" y2="3"/>
+                <line x1="2" y1="14" x2="6" y2="14"/>
+                <line x1="10" y1="8" x2="14" y2="8"/>
+                <line x1="18" y1="16" x2="22" y2="16"/>
+              </svg>
+            </span>
+            <span class="mode-card-label">Offline</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tesla-Style 3-Button Simplification Level Selector -->
+      <div id="level-profile-panel" class="level-profile-panel">
+        <div class="level-profile-title">Simplification Level</div>
+        <div class="level-cards-grid" role="group" aria-label="Simplification Level">
+          <button type="button" id="level-card-light" class="level-card" data-tier="light" aria-pressed="false">
+            <span class="level-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/>
+                <path d="M9.6 4.6A2 2 0 1 1 11 8H2"/>
+                <path d="M12.6 19.4A2 2 0 1 0 14 16H2"/>
+              </svg>
+            </span>
+            <span class="level-card-label">Light</span>
+          </button>
+          <button type="button" id="level-card-standard" class="level-card" data-tier="standard" aria-pressed="false">
+            <span class="level-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </span>
+            <span class="level-card-label">Standard</span>
+          </button>
+          <button type="button" id="level-card-ultra-easy" class="level-card active" data-tier="ultra_easy" aria-pressed="true">
+            <span class="level-card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+              </svg>
+            </span>
+            <span class="level-card-label">Ultra Easy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Highlight Option (OFF by default for clean normal reading) -->
+      <div class="section toggle-section">
+        <label class="toggle-control">
+          <input type="checkbox" id="toggle-highlight">
+          <span class="toggle-slider"></span>
+          <span class="toggle-label">Highlight simplified paragraphs</span>
+        </label>
+      </div>
+
+      <!-- Primary Action Button -->
+      <div class="section action-section">
+        <button id="btn-toggle-simplification" class="btn btn-primary">
+          <span id="btn-icon" class="hidden"></span>
+          <span id="btn-text">Simplify Page</span>
+        </button>
+      </div>
+
+      <!-- Progressive Batching Progress Bar -->
+      <div id="progress-container" class="progress-container hidden">
+        <div class="progress-header">
+          <span id="progress-status-text">Simplifying paragraphs...</span>
+          <span id="progress-percentage">0%</span>
+        </div>
+        <div class="progress-bar-wrapper">
+          <div id="progress-bar-fill" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+        <div class="progress-detail" id="progress-detail">0 / 0 paragraphs processed</div>
+      </div>
+
+      <!-- Status Message -->
+      <div id="status-container" class="status-container hidden">
+        <div id="status-spinner" class="spinner hidden"></div>
+        <span id="status-message">Ready</span>
+      </div>
+
+      <!-- Compact User-Friendly Summary -->
+      <div class="section stats-section">
+        <div class="section-header">
+          <span class="section-label">Summary</span>
+          <span id="stat-engine-badge" class="engine-badge hidden">AI (LLM)</span>
+        </div>
+        <div class="stats-grid stats-grid-compact">
+          <div class="stat-card stat-card-compact">
+            <div class="stat-value stat-changed" id="stat-changed">0</div>
+            <div class="stat-label">Paragraphs Simplified</div>
+          </div>
+          <div class="stat-card stat-card-compact">
+            <div class="stat-value stat-shorter" id="stat-shorter">—</div>
+            <div class="stat-label">Shorter Text</div>
+          </div>
+        </div>
+        <div class="hidden" aria-hidden="true">
+          <span id="stat-processed">0</span>
+          <span id="stat-unchanged">0</span>
+          <span id="stat-skipped">0</span>
+          <span id="stat-kept">0</span>
+          <span id="stat-fallback">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Paste & Simplify (In-Popup Scratchpad) -->
+    <div id="tab-scratchpad" class="tab-content hidden">
+      <!-- Input Section -->
+      <div class="section scratchpad-input-section">
+        <div class="scratchpad-header">
+          <label for="scratchpad-input" class="section-label">Paste Complex Text</label>
+          <button id="btn-paste-selection" class="btn-text-action" title="Load text selected on current web page">
+            From Tab Selection
+          </button>
+        </div>
+        <textarea id="scratchpad-input" class="scratchpad-textarea" placeholder="Paste academic prose, legal clauses, or complex Wikipedia text here..." rows="4"></textarea>
+        <div class="scratchpad-input-footer">
+          <span id="scratchpad-char-count" class="char-count">0 characters • 0 words</span>
+          <button id="btn-clear-scratchpad" class="btn-clear" title="Clear input text">Clear</button>
+        </div>
+      </div>
+
+      <!-- Controls Section -->
+      <div class="section scratchpad-controls-section">
+        <div class="scratchpad-controls-row">
+          <div class="scratchpad-mode-group">
+            <label for="scratchpad-mode-select" class="mini-label">Engine:</label>
+            <select id="scratchpad-mode-select" class="form-select form-select-sm">
+              <option value="llm" selected>AI (LLM)</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="rules">Rules</option>
+            </select>
+          </div>
+          <button id="btn-scratchpad-simplify" class="btn btn-primary btn-sm">
+            Simplify Text
+          </button>
+        </div>
+      </div>
+
+      <!-- Scratchpad Status -->
+      <div id="scratchpad-status" class="status-container hidden">
+        <div id="scratchpad-spinner" class="spinner hidden"></div>
+        <span id="scratchpad-status-text">Ready</span>
+      </div>
+
+      <!-- Output Area: Simplified Text + 1-Click Copy -->
+      <div id="scratchpad-output-card" class="scratchpad-output-card hidden">
+        <div class="output-header">
+          <span class="output-title">Simplified</span>
+          <button id="btn-copy-simplified" class="btn-copy" title="Copy simplified text">
+            <span id="copy-icon" class="hidden"></span>
+            <span id="copy-label">Copy</span>
+          </button>
+        </div>
+
+        <!-- Simplified Panel -->
+        <div id="output-simplified-panel" class="output-panel">
+          <div id="output-simplified-text" class="output-text readable-page-changed"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: Page Appearance (Reading Comfort Customization) -->
+    <div id="tab-appearance" class="tab-content hidden">
+      <!-- Quick Themes -->
+      <div class="section appearance-panel">
+        <div class="section-label">Quick Themes</div>
+        <div class="appearance-presets-grid" role="group" aria-label="Quick Themes">
+          <button type="button" id="preset-default" class="preset-btn active" data-preset="default" aria-pressed="true">Default</button>
+          <button type="button" id="preset-dyslexia" class="preset-btn" data-preset="dyslexia" aria-pressed="false">Dyslexia Friendly</button>
+          <button type="button" id="preset-warm" class="preset-btn" data-preset="warm" aria-pressed="false">Warm Cream</button>
+          <button type="button" id="preset-dark" class="preset-btn" data-preset="dark" aria-pressed="false">Dark Mode</button>
+        </div>
+      </div>
+
+      <!-- Font Family -->
+      <div class="section appearance-panel">
+        <label for="appearance-font" class="section-label">Font Family</label>
+        <select id="appearance-font" class="form-select">
+          <option value="default">Default (Page Font)</option>
+          <option value="opendyslexic">OpenDyslexic (Dyslexia-Friendly)</option>
+          <option value="verdana">Verdana (Wide Sans)</option>
+          <option value="georgia">Georgia (Readable Serif)</option>
+          <option value="arial">Arial / Clean Sans</option>
+          <option value="system">System UI</option>
+        </select>
+      </div>
+
+      <!-- Font Size & Line Spacing -->
+      <div class="section appearance-panel">
+        <div class="appearance-slider-group">
+          <div class="appearance-control-header">
+            <label for="appearance-font-size" class="section-label">Font Size</label>
+            <div class="appearance-control-actions">
+              <span id="appearance-font-size-val" class="appearance-val">Auto</span>
+              <button type="button" id="btn-auto-font-size" class="btn-auto-pill active" title="Use page default font size">Auto</button>
+            </div>
+          </div>
+          <input type="range" id="appearance-font-size" class="appearance-range" min="14" max="26" step="1" value="18">
+        </div>
+
+        <div class="appearance-slider-group">
+          <div class="appearance-control-header">
+            <label for="appearance-line-height" class="section-label">Line Spacing</label>
+            <div class="appearance-control-actions">
+              <span id="appearance-line-height-val" class="appearance-val">Auto</span>
+              <button type="button" id="btn-auto-line-height" class="btn-auto-pill active" title="Use page default line spacing">Auto</button>
+            </div>
+          </div>
+          <input type="range" id="appearance-line-height" class="appearance-range" min="1.2" max="2.2" step="0.1" value="1.6">
+        </div>
+      </div>
+
+      <!-- Text & Background Colors -->
+      <div class="section appearance-panel">
+        <div class="section-row">
+          <div class="appearance-color-box">
+            <div class="appearance-control-header">
+              <label for="appearance-text-color" class="section-label">Text Color</label>
+              <button type="button" id="btn-auto-text-color" class="btn-auto-pill active" title="Use page default text color">Auto</button>
+            </div>
+            <div class="color-picker-row">
+              <input type="color" id="appearance-text-color" class="appearance-color-input" value="#0f172a">
+              <span id="appearance-text-color-val" class="appearance-color-label">Default</span>
+            </div>
+          </div>
+
+          <div class="appearance-color-box">
+            <div class="appearance-control-header">
+              <label for="appearance-bg-color" class="section-label">Background</label>
+              <button type="button" id="btn-auto-bg-color" class="btn-auto-pill active" title="Use page default background">Auto</button>
+            </div>
+            <div class="color-picker-row">
+              <input type="color" id="appearance-bg-color" class="appearance-color-input" value="#ffffff">
+              <span id="appearance-bg-color-val" class="appearance-color-label">Default</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Mini Preview -->
+      <div class="section">
+        <div class="section-label">Live Preview</div>
+        <div id="appearance-preview" class="appearance-preview">
+          Simplified paragraphs on the page will appear in this style for comfortable reading.
+        </div>
+      </div>
+
+      <!-- Reset Button -->
+      <button type="button" id="btn-reset-appearance" class="btn btn-secondary">
+        Reset to Default
+      </button>
+    </div>
+
+    <!-- Tab 4: Text-to-Speech (Split 3rd Slot: Speech) -->
+    <div id="tab-tts" class="tab-content hidden">
+      <!-- Source Selector -->
+      <div class="section tts-panel">
+        <div class="section-label">Read Aloud Source</div>
+        <div class="tts-source-grid" role="group" aria-label="Speech Source">
+          <button type="button" id="tts-source-page" class="tts-source-btn active" data-source="page" aria-pressed="true">
+            Simplified Page
+          </button>
+          <button type="button" id="tts-source-scratchpad" class="tts-source-btn" data-source="scratchpad" aria-pressed="false">
+            Pasted Text
+          </button>
+        </div>
+      </div>
+
+      <!-- Now Reading Status -->
+      <div class="section tts-panel">
+        <div class="tts-status-header">
+          <span class="section-label">Now Reading</span>
+          <span id="tts-status-badge" class="tts-status-badge">Idle</span>
+        </div>
+        <div id="tts-status-title" class="tts-status-title">Ready to read simplified text</div>
+        <div id="tts-status-preview" class="tts-status-preview">
+          Press Play to listen to the simplified page or pasted text.
+        </div>
+      </div>
+
+      <!-- Playback Controls -->
+      <div class="section tts-panel">
+        <div class="tts-controls-row" role="group" aria-label="Playback Controls">
+          <button type="button" id="btn-tts-prev" class="btn-tts-icon" title="Previous paragraph" aria-label="Previous paragraph">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="19 20 9 12 19 4 19 20"/>
+              <line x1="5" y1="19" x2="5" y2="5"/>
+            </svg>
+          </button>
+          <button type="button" id="btn-tts-play-pause" class="btn btn-primary btn-tts-play">
+            <span id="tts-play-icon" class="tts-btn-svg" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="none">
+                <polygon points="6 4 20 12 6 20 6 4"/>
+              </svg>
+            </span>
+            <span id="tts-play-label">Play</span>
+          </button>
+          <button type="button" id="btn-tts-stop" class="btn-tts-icon" title="Stop playback" aria-label="Stop playback">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" stroke="none" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="1.5"/>
+            </svg>
+          </button>
+          <button type="button" id="btn-tts-next" class="btn-tts-icon" title="Next paragraph" aria-label="Next paragraph">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4"/>
+              <line x1="19" y1="5" x2="19" y2="19"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Real-Time Speed Control -->
+      <div class="section tts-panel">
+        <div class="tts-speed-header">
+          <label for="tts-speed-slider" class="section-label">Speech Speed</label>
+          <span id="tts-speed-val" class="tts-speed-badge">1.0x</span>
+        </div>
+        <input type="range" id="tts-speed-slider" class="appearance-range" min="0.5" max="2.0" step="0.1" value="1.0">
+        <div class="tts-speed-presets" role="group" aria-label="Speed Presets">
+          <button type="button" class="tts-speed-pill" data-rate="0.8">0.8x</button>
+          <button type="button" class="tts-speed-pill active" data-rate="1.0">1.0x</button>
+          <button type="button" class="tts-speed-pill" data-rate="1.25">1.25x</button>
+          <button type="button" class="tts-speed-pill" data-rate="1.5">1.5x</button>
+        </div>
+      </div>
+
+      <!-- Voice Selector -->
+      <div class="section tts-panel">
+        <label for="tts-voice-select" class="section-label">Voice</label>
+        <select id="tts-voice-select" class="form-select">
+          <option value="">System Default</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Readable</span>
+      <button type="button" id="btn-toggle-debug" class="btn-debug-toggle" aria-expanded="false" aria-controls="debug-panel">Settings</button>
+    </footer>
+    <div id="debug-panel" class="debug-panel hidden">
+      <span class="debug-endpoint">Server: 127.0.0.1:8000</span>
+      <a href="#" id="link-benchmark" title="View 60-Paragraph Benchmark Summary">Benchmark</a>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

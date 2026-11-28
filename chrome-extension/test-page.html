@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Readable Test Page - Wikipedia & Complex DOM Extraction</title>
+  <link rel="stylesheet" href="content.css">
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #ca8a04;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.7;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    /* Testing Toolbar Banner */
+    .test-toolbar {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .toolbar-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: #1e40af;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .toolbar-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-verify { background: #059669; color: #fff; }
+    .btn-verify:hover { background: #047857; }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-restore { background: #475569; color: #fff; }
+    .btn-restore:hover { background: #334155; }
+
+    .test-stats {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .test-stats.status-error {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .test-stats.status-warning {
+      color: var(--warning);
+      font-weight: 600;
+    }
+
+    /* Diagnostic Results Table */
+    .diagnostic-box {
+      margin-top: 14px;
+      padding: 12px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+      font-size: 11px;
+    }
+
+    .diag-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    .diag-table th, .diag-table td {
+      padding: 6px 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .diag-table th {
+      background-color: #f8fafc;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .badge-pass { color: var(--success); font-weight: 700; }
+    .badge-filtered { color: #64748b; font-weight: 600; }
+    .badge-fail { color: var(--danger); font-weight: 700; }
+
+    /* Section Tabs */
+    .view-selector {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .view-tab {
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+    }
+
+    .view-tab.active {
+      background: #eff6ff;
+      color: var(--primary);
+    }
+
+    /* Wikipedia Article Mock Layout */
+    .wiki-container {
+      border: 1px solid #c8ccd1;
+      background: #ffffff;
+      padding: 24px 32px;
+      border-radius: 4px;
+      font-family: sans-serif;
+      line-height: 1.6;
+    }
+
+    .wiki-heading {
+      font-family: 'Linux Libertine', 'Georgia', 'Times', serif;
+      font-size: 28px;
+      font-weight: normal;
+      border-bottom: 1px solid #a2a9b1;
+      margin-bottom: 12px;
+      padding-bottom: 4px;
+    }
+
+    .hatnote {
+      font-style: italic;
+      color: #54595d;
+      margin-bottom: 14px;
+      padding: 4px 8px;
+      background: #f8f9fa;
+      border-left: 3px solid #36c;
+      font-size: 13px;
+    }
+
+    .infobox {
+      float: right;
+      width: 260px;
+      margin: 0 0 16px 20px;
+      background: #f8f9fa;
+      border: 1px solid #a2a9b1;
+      padding: 10px;
+      font-size: 12px;
+    }
+
+    .infobox-title {
+      font-weight: bold;
+      text-align: center;
+      background: #eaecf0;
+      padding: 4px;
+      margin-bottom: 8px;
+    }
+
+    .vector-toc {
+      background: #f8f9fa;
+      border: 1px solid #a2a9b1;
+      padding: 12px;
+      margin-bottom: 20px;
+      font-size: 12px;
+      width: 240px;
+    }
+
+    .vector-toc-title {
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .vector-toc ul {
+      list-style-type: none;
+      padding-left: 8px;
+    }
+
+    .mw-headline {
+      font-size: 20px;
+      border-bottom: 1px solid #a2a9b1;
+      margin: 20px 0 12px 0;
+      padding-bottom: 2px;
+    }
+
+    .mw-editsection {
+      font-size: 11px;
+      font-family: sans-serif;
+      margin-left: 8px;
+      color: #36c;
+    }
+
+    .reference {
+      font-size: 10px;
+      vertical-align: super;
+      line-height: 1;
+      margin-left: 2px;
+    }
+
+    .reference a {
+      color: #36c;
+      text-decoration: none;
+    }
+
+    .reflist {
+      font-size: 12px;
+      color: #54595d;
+      background: #f8f9fa;
+      padding: 12px;
+      border: 1px solid #eaecf0;
+      margin-top: 24px;
+    }
+
+    .navbox {
+      margin-top: 24px;
+      background: #fdfdfd;
+      border: 1px solid #a2a9b1;
+      padding: 8px;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    #catlinks {
+      margin-top: 20px;
+      padding: 8px;
+      background: #f8f9fa;
+      border: 1px solid #a2a9b1;
+      font-size: 12px;
+    }
+
+    .mw-empty-elt {
+      display: none;
+    }
+
+    p {
+      margin-bottom: 16px;
+      color: #202122;
+    }
+
+    a {
+      color: #3366cc;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .guide-box {
+      margin-top: 36px;
+      padding: 18px;
+      background: #f8fafc;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .guide-box ol {
+      padding-left: 20px;
+      line-height: 1.8;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Test Harness Toolbar for standalone offline verification -->
+    <div class="test-toolbar">
+      <div class="toolbar-title">
+        <span>🧪 Readable Extension Test Harness & Extraction Validator</span>
+        <span style="font-size: 11px; font-weight: normal; color: #3b82f6;">(AI-First Architecture)</span>
+      </div>
+      <div class="toolbar-buttons">
+        <button id="tb-verify-extraction" class="btn btn-verify">Verify Wikipedia Extraction Rules</button>
+        <button id="tb-simplify-llm" class="btn btn-primary">Simplify (Chunked Full AI)</button>
+        <button id="tb-simplify-hybrid" class="btn btn-secondary">Simplify (Chunked Hybrid)</button>
+        <button id="tb-simplify-rules" class="btn btn-secondary">Simplify (Chunked Rules)</button>
+        <select id="tb-sensitivity" class="btn btn-secondary" aria-label="Sensitivity">
+          <option value="noticeable" selected>Sensitivity: Noticeable</option>
+          <option value="aggressive">Sensitivity: Aggressive</option>
+          <option value="subtle">Sensitivity: Subtle</option>
+        </select>
+        <button id="tb-restore" class="btn btn-restore">Restore Original</button>
+        <button id="tb-toggle-hl" class="btn btn-secondary">Toggle Highlights</button>
+      </div>
+      <div id="tb-status" class="test-stats">
+        Status: Ready. Load extension via Chrome or click 'Verify Wikipedia Extraction Rules' below.
+      </div>
+      <div id="tb-diagnostics" class="diagnostic-box" style="display: none;">
+        <table class="diag-table">
+          <thead>
+            <tr>
+              <th>Status</th>
+              <th>Element / Tag</th>
+              <th>Length</th>
+              <th>Words</th>
+              <th>Reason / Sample Text</th>
+            </tr>
+          </thead>
+          <tbody id="diag-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- View Switcher -->
+    <div class="view-selector">
+      <button id="btn-tab-wiki" class="view-tab active">Wikipedia Article Simulation</button>
+      <button id="btn-tab-standard" class="view-tab">Standard Academic Article</button>
+    </div>
+
+    <!-- Section 1: Wikipedia Page Replica with DOM Hierarchy -->
+    <div id="section-wiki" class="wiki-view">
+      <!-- Outer Wikipedia Chrome Wrapper -->
+      <div id="bodyContent">
+        <div id="mw-content-text">
+          <div class="mw-parser-output">
+            <h1 class="wiki-heading">Solar Photovoltaic Technology</h1>
+
+            <!-- 1. Hatnote (Should be EXCLUDED) -->
+            <div class="hatnote">For other solar energy technologies, see Solar power and Solar thermal energy.</div>
+
+            <!-- 2. Empty Element (Should be EXCLUDED) -->
+            <div class="mw-empty-elt"></div>
+
+            <!-- 3. Infobox (Should be EXCLUDED) -->
+            <table class="infobox">
+              <tr><td colspan="2" class="infobox-title">Photovoltaics (PV)</td></tr>
+              <tr><td><strong>Type:</strong></td><td>Renewable energy</td></tr>
+              <tr><td><strong>Discovered:</strong></td><td>Edmond Becquerel (1839)</td></tr>
+              <tr><td><strong>Efficiency:</strong></td><td>15% to 24% (commercial)</td></tr>
+              <tr><td colspan="2"><p>Summary: Direct conversion of sunlight into electricity.</p></td></tr>
+            </table>
+
+            <!-- 4. Table of Contents (Should be EXCLUDED) -->
+            <div id="toc" class="vector-toc">
+              <div class="vector-toc-title">Contents</div>
+              <ul>
+                <li>1. Introduction and Overview</li>
+                <li>2. Operating Principles</li>
+                <li>3. References</li>
+              </ul>
+            </div>
+
+            <!-- 5. Valid Prose Paragraph 1 (Should be SIMPLIFIED) -->
+            <p id="wiki-prose-1">
+              Photovoltaic solar energy systems utilize substantial semiconductor assemblies in order to facilitate the
+              direct conversion of incident solar radiation into electrical current; subsequently, the methodology demonstrates
+              exponential technological expansion across modern electrical generation facilities. Prior to the installation of
+              grid-connected arrays, specialized engineers evaluate whether <a href="https://example.com/silicon">monocrystalline silicon modules</a>
+              and <strong>distributed power conversion systems</strong> can sustain operational stability under fluctuating ambient conditions.<sup id="cite_ref-1" class="reference"><a href="#cite_note-1">[1]</a></sup>
+            </p>
+
+            <!-- 6. Section Heading with mw-editsection (Chrome to EXCLUDE) -->
+            <h2 class="mw-headline">
+              Operating Principles and Materials
+              <span class="mw-editsection"><a href="#">[edit]</a></span>
+            </h2>
+
+            <!-- 7. Short Formula Caption (Should be EXCLUDED due to length < 60 or low word count) -->
+            <p id="wiki-short-caption">
+              Coordinates: 40°42′46″N 74°00′21″W. Figure 1: Bandgap transition.
+            </p>
+
+            <!-- 8. Valid Prose Paragraph 2 (Should be SIMPLIFIED) -->
+            <p id="wiki-prose-2">
+              Although manufacturing corporations formulated numerous experimental chemical processes in order to ascertain
+              photovoltaic conversion efficiency, early crystalline prototypes demonstrated insufficient thermodynamic endurance during
+              extended thermal cycling. Consequently, municipal regulatory authorities established <em>rigorous commercial standards</em>
+              prior to authorizing the widespread interconnection of residential rooftop installations with the <a href="https://example.com/grid">national electrical distribution infrastructure</a>.<sup id="cite_ref-2" class="reference"><a href="#cite_note-2">[2]</a></sup>
+            </p>
+
+            <!-- 9. Valid Prose Paragraph 3 (Should be SIMPLIFIED) -->
+            <p id="wiki-prose-3">
+              In the event that an inverter installation encounters unanticipated voltage anomalies, the monitoring subsystem
+              is programmed to terminate grid synchronisation subsequent to providing automated telemetry to regional utility operators.
+              Furthermore, certified installers acknowledge that <strong>confidential operational records</strong> stored under
+              standard protocols shall remain safeguarded pursuant to established statutory regulations.<sup id="cite_ref-3" class="reference"><a href="#cite_note-3">[3]</a></sup>
+            </p>
+
+            <!-- 10. Valid Prose Paragraph 4 with transparent span wrapper (Should be SIMPLIFIED) -->
+            <p id="wiki-prose-span">
+              <span class="article-lead">Solar energy generation requires comprehensive evaluation of meteorological conditions in order to ascertain whether photovoltaic installations maintain consistent electrical generation across seasonal fluctuations. Furthermore, regional grid operators must implement robust transmission safeguards prior to authorizing substantial industrial interconnection agreements.</span>
+            </p>
+
+            <!-- 11. Math Formula Block (Should be EXCLUDED) -->
+            <div class="mwe-math-element">
+              <span class="math">{\displaystyle \eta ={\frac {P_{\text{max}}}{E\times A_{\text{c}}}}}</span>
+            </div>
+
+            <!-- 12. References List (Should be EXCLUDED) -->
+            <div class="reflist">
+              <strong>References:</strong>
+              <ol>
+                <li id="cite_note-1" class="reference">Becquerel, E. (1839). "Mémoire sur les effets électriques". <em>Comptes Rendus</em>.</li>
+                <li id="cite_note-2" class="reference">National Renewable Energy Laboratory (2024). "Best Research-Cell Efficiencies".</li>
+                <li id="cite_note-3" class="reference">International Electrotechnical Commission. "Standard 61215 PV qualification".</li>
+              </ol>
+            </div>
+
+            <!-- 13. MediaWiki Plain References Block without .reflist (Should be EXCLUDED) -->
+            <div class="mw-references-wrap">
+              <ol class="references">
+                <li id="cite_note-4">Green, M. A. (2023). Solar cell efficiency tables (version 62). Progress in Photovoltaics: Research and Applications, 31(7), 651-663.</li>
+              </ol>
+            </div>
+
+            <!-- 14. Navbox (Should be EXCLUDED) -->
+            <table class="navbox">
+              <tr>
+                <td><strong>Renewable Energy Topics:</strong> Solar • Wind • Hydro • Geothermal • Biomass • Ocean Thermal</td>
+              </tr>
+            </table>
+
+            <!-- 15. Category Links (Should be EXCLUDED) -->
+            <div id="catlinks">
+              Categories: <a href="#">Photovoltaics</a> | <a href="#">Solar power</a> | <a href="#">Renewable energy technologies</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 2: Standard Academic Article Layout -->
+    <div id="section-standard" class="standard-view" style="display: none;">
+      <article>
+        <header>
+          <h1 style="font-size: 26px; margin-bottom: 8px;">Architectural Resilience in Distributed Systems</h1>
+          <div style="font-size: 13px; color: var(--text-muted); margin-bottom: 20px;">
+            By Dr. Jane Thorne • Research Journal of Distributed Computing
+          </div>
+        </header>
+
+        <p id="std-prose-1">
+          The engineering department utilized substantial computational resources in order to
+          facilitate the evaluation of the distributed system; subsequently, the methodology demonstrated
+          significant performance improvements across all network nodes. Prior to the implementation of the new
+          consensus protocol, investigators examined whether <a href="https://example.com/consensus">distributed Byzantine fault tolerance</a>
+          and <strong>high-availability quorum mechanisms</strong> could maintain data consistency under adverse partitioned network conditions.
+        </p>
+
+        <p id="std-prose-2">
+          Although pharmaceutical investigators conducted numerous randomized clinical trials in order to ascertain
+          therapeutic efficacy, the preliminary findings demonstrated insufficient statistical significance across the primary cohort.
+          Consequently, medical professionals formulated <em>rigorous regulatory guidelines</em> prior to authorizing the widespread
+          administration of the experimental intervention at <a href="https://example.com/hospital">leading university medical centers</a>.
+        </p>
+      </article>
+    </div>
+
+    <!-- Chrome Extension Loading Guide -->
+    <div class="guide-box">
+      <strong>Chrome Extension Loading & Testing Instructions:</strong>
+      <ol>
+        <li>Open Chrome and navigate to <code>chrome://extensions</code>.</li>
+        <li>Enable <strong>Developer mode</strong> (toggle switch in the top right corner).</li>
+        <li>Click <strong>Load unpacked</strong> and select the <code>chrome-extension/</code> folder.</li>
+        <li>Ensure the FastAPI backend is running: <code>PYTHONPATH=code/python uvicorn api:app --port 8000</code>.</li>
+        <li>Click the <strong>Readable</strong> puzzle icon in the Chrome toolbar to test the Page Simplifier and Scratchpad tabs!</li>
+      </ol>
+    </div>
+  </div>
+
+  <script>
+    // Tab switching between Wikipedia View and Standard View
+    const btnTabWiki = document.getElementById("btn-tab-wiki");
+    const btnTabStd = document.getElementById("btn-tab-standard");
+    const secWiki = document.getElementById("section-wiki");
+    const secStd = document.getElementById("section-standard");
+
+    btnTabWiki.onclick = () => {
+      btnTabWiki.classList.add("active");
+      btnTabStd.classList.remove("active");
+      secWiki.style.display = "block";
+      secStd.style.display = "none";
+    };
+
+    btnTabStd.onclick = () => {
+      btnTabStd.classList.add("active");
+      btnTabWiki.classList.remove("active");
+      secStd.style.display = "block";
+      secWiki.style.display = "none";
+    };
+
+    // DOM Extraction Rules to test
+    const EXCLUDED_SELECTORS = [
+      ".mw-empty-elt", ".mw-editsection", ".reflist", ".references", ".mw-references-wrap",
+      ".navbox", ".infobox", ".sidebar", ".vector-toc", "#toc", ".toc",
+      ".hatnote", ".noprint", "#catlinks", ".catlinks", "table", ".reference",
+      "figure", "figcaption", "nav", "header", "footer", "aside",
+      "[aria-hidden='true']", "[hidden]", "[role='navigation']", "[role='banner']",
+      "[role='contentinfo']", "[role='complementary']", "[role='dialog']",
+      ".breadcrumb", ".breadcrumbs", ".comments", "#comments",
+      ".metadata", ".gallery", ".gallerycaption", ".thumb", ".thumbcaption",
+      ".mwe-math-element", ".mwe-math-fallback-image-inline", ".math",
+      ".ambox", ".ombox", ".tmbox", ".mw-jump-link", ".shortdescription", ".sistersitebox"
+    ].join(", ");
+
+    const PROHIBITED_TAGS = new Set([
+      "NAV", "HEADER", "FOOTER", "ASIDE", "SCRIPT", "STYLE", "BUTTON",
+      "FORM", "INPUT", "TEXTAREA", "SELECT", "NOSCRIPT", "PRE", "CODE",
+      "FIGURE", "FIGCAPTION", "TABLE", "THEAD", "TBODY", "TFOOT", "TR", "TH", "TD"
+    ]);
+
+    function isVisibleElement(node) {
+      if (!node || node.nodeType !== Node.ELEMENT_NODE) return false;
+      let curr = node;
+      while (curr && curr.nodeType === Node.ELEMENT_NODE) {
+        if (curr.hasAttribute && (curr.hasAttribute("hidden") || curr.getAttribute("aria-hidden") === "true")) {
+          return false;
+        }
+        if (typeof window !== "undefined" && typeof window.getComputedStyle === "function") {
+          const style = window.getComputedStyle(curr);
+          if (
+            style &&
+            (style.display === "none" ||
+              style.visibility === "hidden" ||
+              style.opacity === "0" ||
+              parseFloat(style.opacity) === 0)
+          ) {
+            return false;
+          }
+        }
+        curr = curr.parentElement;
+      }
+      if (
+        !node.offsetParent &&
+        node.tagName !== "BODY" &&
+        node.tagName !== "HTML" &&
+        node.offsetWidth === 0 &&
+        node.offsetHeight === 0
+      ) {
+        return false;
+      }
+      return true;
+    }
+
+    function hasProhibitedAncestor(node, container) {
+      let parent = node.parentElement;
+      while (parent && parent !== container) {
+        if (PROHIBITED_TAGS.has(parent.tagName)) return true;
+        parent = parent.parentElement;
+      }
+      return false;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function maskNodeForHarness(element) {
+      let c = 1;
+      const tokenMap = new Map();
+
+      function processNode(node) {
+        if (node.nodeType === Node.TEXT_NODE) return node.textContent;
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          if (node.tagName === "BR") return " ";
+          if (node.matches && node.matches(".mw-editsection, .noprint")) return "";
+          const isAtomic =
+            ["A", "SUP", "SUB", "CODE", "KBD", "VAR", "SAMP", "IMG", "SVG", "CANVAS", "AUDIO", "VIDEO", "INPUT", "BUTTON", "SELECT", "TEXTAREA"].includes(node.tagName) ||
+            (node.matches && node.matches("a, sup, sub, code, kbd, var, samp, img, svg, canvas, audio, video, .reference, .mwe-math-element, [role='img']"));
+          const isShortStyling =
+            node.matches &&
+            node.matches("b, strong, i, em, mark, abbr, cite") &&
+            node.textContent.trim().split(/\s+/).filter(Boolean).length <= 5 &&
+            node.textContent.trim().length < 50;
+          if (isAtomic || isShortStyling) {
+            const tok = `[[R${c}X]]`;
+            c++;
+            tokenMap.set(tok, node.outerHTML);
+            return tok;
+          }
+          let inner = "";
+          node.childNodes.forEach((ch) => { inner += processNode(ch); });
+          return inner;
+        }
+        return "";
+      }
+
+      let masked = "";
+      element.childNodes.forEach((child) => {
+        masked += processNode(child);
+      });
+      return { maskedText: masked.replace(/\s+/g, " ").trim(), tokenMap };
+    }
+
+    function findArticleContainer() {
+      const wikiSelectors = [
+        "#mw-content-text > .mw-parser-output",
+        "#mw-content-text .mw-parser-output",
+        ".mw-parser-output",
+        "#mw-content-text",
+        "#bodyContent",
+      ];
+      const genericSelectors = [
+        "article",
+        "main",
+        "[itemprop='articleBody']",
+        "[role='main']",
+        ".post-content",
+        ".entry-content",
+        ".story-body",
+        ".article-content",
+        ".article-body",
+        "#article-body",
+        "#content",
+        "#main-content",
+      ];
+
+      for (const selector of wikiSelectors) {
+        const matches = document.querySelectorAll(selector);
+        let bestEl = null;
+        let bestLen = 150;
+        matches.forEach((el) => {
+          if (!isVisibleElement(el)) return;
+          const text = (el.innerText || "").replace(/\s+/g, " ").trim();
+          if (text.length > bestLen) {
+            bestLen = text.length;
+            bestEl = el;
+          }
+        });
+        if (bestEl) {
+          return { element: bestEl, selector };
+        }
+      }
+
+      let bestGeneric = null;
+      let bestGenericScore = 0;
+      let bestGenericSelector = "body";
+      for (const selector of genericSelectors) {
+        document.querySelectorAll(selector).forEach((el) => {
+          if (!isVisibleElement(el)) return;
+          if (el.matches(EXCLUDED_SELECTORS) || el.closest(EXCLUDED_SELECTORS)) return;
+          const textLen = (el.innerText || "").replace(/\s+/g, " ").trim().length;
+          if (textLen <= 150) return;
+          if (textLen > bestGenericScore) {
+            bestGenericScore = textLen;
+            bestGeneric = el;
+            bestGenericSelector = selector;
+          }
+        });
+      }
+      if (bestGeneric) {
+        return { element: bestGeneric, selector: bestGenericSelector };
+      }
+      return { element: document.body, selector: "body" };
+    }
+
+    function setHarnessStatus(text, level = "info") {
+      const tbStatus = document.getElementById("tb-status");
+      tbStatus.classList.remove("status-error", "status-warning");
+      if (level === "error") tbStatus.classList.add("status-error");
+      else if (level === "warning") tbStatus.classList.add("status-warning");
+      tbStatus.textContent = text;
+    }
+
+    // Extraction Verifier Runner
+    document.getElementById("tb-verify-extraction").onclick = () => {
+      const { element: container, selector: matchedSelector } = findArticleContainer();
+      const allCandidates = container.querySelectorAll("p, li, blockquote");
+
+      const tbody = document.getElementById("diag-tbody");
+      tbody.innerHTML = "";
+
+      let acceptedCount = 0;
+      let filteredCount = 0;
+
+      allCandidates.forEach((node) => {
+        const tag = node.tagName.toLowerCase();
+        const rawText = (node.textContent || "").replace(/\s+/g, " ").trim();
+        const words = rawText.split(/\s+/).filter(Boolean);
+        const alphaWords = words.filter((w) => /[a-zA-Z]/.test(w));
+        const snippet = rawText.length > 55 ? rawText.substring(0, 52) + "..." : rawText;
+
+        let status = "PASS";
+        let reason = "Prose paragraph eligible for simplification";
+
+        if (!isVisibleElement(node)) {
+          status = "FILTERED";
+          reason = "Element or ancestor is hidden";
+        } else if (node.querySelector("p, blockquote, li")) {
+          status = "FILTERED";
+          reason = "Contains nested candidate block";
+        } else if (node.matches(EXCLUDED_SELECTORS) || node.closest(EXCLUDED_SELECTORS)) {
+          status = "FILTERED";
+          reason = "Matches excluded Wikipedia/site chrome selector";
+        } else if (hasProhibitedAncestor(node, container)) {
+          status = "FILTERED";
+          reason = "Inside prohibited ancestor tag";
+        } else if (rawText.length < 60) {
+          status = "FILTERED";
+          reason = `Too short (< 60 chars: ${rawText.length} chars)`;
+        } else if (words.length < 10) {
+          status = "FILTERED";
+          reason = `Word count too low (< 10 words: ${words.length} words)`;
+        } else if (alphaWords.length < 8) {
+          status = "FILTERED";
+          reason = `Too few alpha prose words (${alphaWords.length})`;
+        } else {
+          const { maskedText } = maskNodeForHarness(node);
+          const unmasked = maskedText.replace(/\[\[R\d+X\]\]/g, " ").replace(/\s+/g, " ").trim();
+          const unmaskedAlpha = unmasked.split(/\s+/).filter((w) => /[a-zA-Z]/.test(w));
+          if (unmasked.length < 25 || unmaskedAlpha.length < 5) {
+            status = "FILTERED";
+            reason = `Insufficient unmasked prose (${unmasked.length} chars, ${unmaskedAlpha.length} alpha words)`;
+          }
+        }
+
+        const tr = document.createElement("tr");
+        const safeId = node.id ? `#${escapeHtml(node.id)}` : "";
+        const safeSnippet = escapeHtml(snippet);
+        const safeReason = escapeHtml(reason);
+        if (status === "PASS") {
+          acceptedCount++;
+          tr.innerHTML = `
+            <td><span class="badge-pass">ACCEPTED ✓</span></td>
+            <td><code>&lt;${escapeHtml(tag)}&gt;</code> ${safeId}</td>
+            <td>${rawText.length}</td>
+            <td>${words.length}</td>
+            <td>${safeReason}: <em>"${safeSnippet}"</em></td>
+          `;
+        } else {
+          filteredCount++;
+          tr.innerHTML = `
+            <td><span class="badge-filtered">IGNORED ✕</span></td>
+            <td><code>&lt;${escapeHtml(tag)}&gt;</code> ${safeId}</td>
+            <td>${rawText.length}</td>
+            <td>${words.length}</td>
+            <td>${safeReason}: <em>"${safeSnippet}"</em></td>
+          `;
+        }
+        tbody.appendChild(tr);
+      });
+
+      const diagBox = document.getElementById("tb-diagnostics");
+      diagBox.style.display = "block";
+
+      const tbStatus = document.getElementById("tb-status");
+      tbStatus.classList.remove("status-error", "status-warning");
+      tbStatus.innerHTML = `
+        <strong>Extraction Verification Complete!</strong> Container: <code>${matchedSelector}</code> • 
+        <span class="badge-pass">${acceptedCount} Prose Paragraphs Accepted</span> • 
+        <span class="badge-filtered">${filteredCount} Chrome/Short Elements Filtered Out</span>.
+      `;
+    };
+
+    // Standalone Chunked Progressive Simplification
+    const API_URL = "http://127.0.0.1:8000";
+    let originalHtmlMap = new Map();
+    let isModified = false;
+    let highlightActive = true;
+
+    async function parseHarnessErrorDetail(res) {
+      const fallback = `HTTP ${res.status}`;
+      try {
+        const raw = await res.text();
+        if (!raw) return fallback;
+        try {
+          const errData = JSON.parse(raw);
+          if (typeof errData?.detail === "string" && errData.detail.trim()) {
+            return errData.detail.trim();
+          }
+          if (Array.isArray(errData?.detail) && errData.detail.length > 0) {
+            const msgs = errData.detail.map((d) => d?.msg || JSON.stringify(d)).filter(Boolean);
+            if (msgs.length > 0) return msgs.join("; ");
+          }
+          if (errData?.detail && typeof errData.detail === "object") {
+            return JSON.stringify(errData.detail);
+          }
+        } catch (jsonErr) {
+          return raw.trim().slice(0, 300) || fallback;
+        }
+        return fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    async function runChunkedStandalone(mode) {
+      const { element: container } = findArticleContainer();
+      const allCandidates = container.querySelectorAll("p, li, blockquote");
+      const eligible = [];
+
+      allCandidates.forEach((node) => {
+        if (!isVisibleElement(node)) return;
+        if (node.querySelector("p, blockquote, li")) return;
+        if (node.matches(EXCLUDED_SELECTORS) || node.closest(EXCLUDED_SELECTORS)) return;
+        if (hasProhibitedAncestor(node, container)) return;
+        const raw = (node.textContent || "").replace(/\s+/g, " ").trim();
+        const words = raw.split(/\s+/).filter(Boolean);
+        const alphaWords = words.filter((w) => /[a-zA-Z]/.test(w));
+        if (raw.length < 60 || words.length < 10 || alphaWords.length < 8) return;
+        const { maskedText } = maskNodeForHarness(node);
+        const unmasked = maskedText.replace(/\[\[R\d+X\]\]/g, " ").replace(/\s+/g, " ").trim();
+        const unmaskedAlpha = unmasked.split(/\s+/).filter((w) => /[a-zA-Z]/.test(w));
+        if (unmasked.length >= 25 && unmaskedAlpha.length >= 5) {
+          eligible.push(node);
+        }
+      });
+
+      if (eligible.length === 0) {
+        setHarnessStatus("No eligible paragraphs found.", "warning");
+        return;
+      }
+
+      const sensitivity = document.getElementById("tb-sensitivity")?.value || "noticeable";
+      setHarnessStatus(`Processing ${eligible.length} paragraphs in chunks of 5 using '${mode}' (${sensitivity})...`);
+
+      // Save original HTML
+      eligible.forEach((p) => {
+        if (!originalHtmlMap.has(p)) originalHtmlMap.set(p, p.innerHTML);
+      });
+
+      const CHUNK_SIZE = 5;
+      let totalChanged = 0;
+      let hadError = false;
+      let hadHttpError = false;
+      let lastError = "";
+      let fallbackCount = 0;
+      let sawRulesFallback = false;
+
+      for (let i = 0; i < eligible.length; i += CHUNK_SIZE) {
+        const chunk = eligible.slice(i, i + CHUNK_SIZE);
+        const chunkData = [];
+        const payloadTexts = [];
+
+        chunk.forEach((p) => {
+          const { maskedText, tokenMap } = maskNodeForHarness(p);
+          payloadTexts.push(maskedText);
+          chunkData.push({ p, tokenMap });
+        });
+
+        try {
+          const res = await fetch(`${API_URL}/simplify/batch`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ texts: payloadTexts, mode: mode, sensitivity: sensitivity }),
+          });
+          if (!res.ok) {
+            const detail = await parseHarnessErrorDetail(res);
+            const err = new Error(detail);
+            err.isHttpError = true;
+            throw err;
+          }
+          const data = await res.json();
+
+          data.results.forEach((item, rIdx) => {
+            const entry = chunkData[rIdx];
+            if (item.changed && item.simplified_text) {
+              totalChanged++;
+              let restored = escapeHtml(item.simplified_text);
+              entry.tokenMap.forEach((outerHtml, tok) => {
+                restored = restored.split(tok).join(outerHtml);
+              });
+              entry.p.innerHTML = restored;
+              entry.p.classList.add("readable-page-changed");
+              if (!highlightActive) entry.p.classList.add("readable-highlight-off");
+            }
+            if (item.fallback_used) fallbackCount++;
+            if (mode === "llm" && item.selected_engine === "rules") sawRulesFallback = true;
+          });
+        } catch (err) {
+          hadError = true;
+          if (err && err.isHttpError) {
+            hadHttpError = true;
+            lastError = err.message;
+          } else {
+            lastError = `${err.message}. Is backend running on port 8000?`;
+          }
+          if (mode === "llm") {
+            break;
+          }
+        }
+
+        if (!hadError) {
+          setHarnessStatus(`Progress: ${Math.min(i + CHUNK_SIZE, eligible.length)} / ${eligible.length} paragraphs...`);
+        }
+
+        if (i + CHUNK_SIZE < eligible.length) {
+          await new Promise((r) => setTimeout(r, mode === "llm" ? 200 : 40));
+        }
+      }
+
+      isModified = totalChanged > 0;
+
+      if (hadError && mode === "llm") {
+        setHarnessStatus(`Error: ${lastError}`, "error");
+      } else if (hadError) {
+        setHarnessStatus(
+          `Partial completion with error: ${lastError} (Changed: ${totalChanged} of ${eligible.length} paragraphs).`,
+          "warning"
+        );
+      } else if (mode === "llm" && (sawRulesFallback || fallbackCount > 0)) {
+        setHarnessStatus(
+          `Warning: AI mode triggered fallback on ${fallbackCount} paragraph(s). Changed: ${totalChanged} of ${eligible.length}.`,
+          "warning"
+        );
+      } else {
+        setHarnessStatus(`Simplification complete! Changed: ${totalChanged} of ${eligible.length} paragraphs.`);
+      }
+    }
+
+    document.getElementById("tb-simplify-llm").onclick = () => runChunkedStandalone("llm");
+    document.getElementById("tb-simplify-rules").onclick = () => runChunkedStandalone("rules");
+    document.getElementById("tb-simplify-hybrid").onclick = () => runChunkedStandalone("hybrid");
+
+    document.getElementById("tb-restore").onclick = () => {
+      originalHtmlMap.forEach((orig, p) => {
+        p.innerHTML = orig;
+        p.classList.remove("readable-page-changed", "readable-highlight-off");
+      });
+      originalHtmlMap.clear();
+      isModified = false;
+      setHarnessStatus("Restored all elements to original HTML.");
+    };
+
+    document.getElementById("tb-toggle-hl").onclick = () => {
+      highlightActive = !highlightActive;
+      document.querySelectorAll(".readable-page-changed").forEach((p) => {
+        if (highlightActive) p.classList.remove("readable-highlight-off");
+        else p.classList.add("readable-highlight-off");
+      });
+      setHarnessStatus(`Highlighting: ${highlightActive ? "ENABLED" : "DISABLED"}`);
+    };
+  </script>
+</body>
+</html>

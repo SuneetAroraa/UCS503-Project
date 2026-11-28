@@ -1,5 +1,12 @@
+import os
+import nltk
 import spacy
 import textstat
+
+# Ensure local workspace nltk_data is discovered if available
+local_nltk = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "nltk_data"))
+if os.path.exists(local_nltk) and local_nltk not in nltk.data.path:
+    nltk.data.path.insert(0, local_nltk)
 
 nlp = spacy.load("en_core_web_sm")
 
