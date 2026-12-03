@@ -37,7 +37,6 @@ The system is organized into three layers:
 ├── chrome-extension/            # Manifest V3 Chrome extension (popup, content script, background TTS, fonts, icons)
 ├── code/
 │   └── python/                  # FastAPI server, hybrid/LLM/rule engines, readability, and meaning verification
-├── docs/                        # MkDocs documentation source
 ├── journals/                    # Project development journals
 ├── project-proposal/            # Initial project proposal (LaTeX & PDF)
 ├── project-report-prototype-stage/ # Prototype-stage report (LaTeX & PDF)
